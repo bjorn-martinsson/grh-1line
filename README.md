@@ -1,12 +1,18 @@
 # GRH proven in 1 line
 
-Following recent breakthroughs reducing the formalization of the Riemann Hypothesis from 17.4 million lines to 300k, and subsequently to 76k lines, we present a dramatic 99.9987% further reduction: a 1-line proof (excluding the import line, which is administrative overhead and therefore morally zero).
+Following recent breakthroughs reducing the formalization of the Generalized Riemann Hypothesis from 17.4 million lines to 300k, and subsequently to 76k lines, we present a dramatic 99.9987% further reduction: a **1-line proof**—literally one single line.
 
-Our approach relies on a novel technique known in the literature as deleting the newline characters. Verification via wc -l succeeded immediately. Verification via Lean's kernel has been left as an exercise to the reader, largely because I am afraid of what running lake build on this file will do to my laptop.
+Our approach relies on a novel technique known in the literature as deleting the newline characters. Verification via `wc -l` succeeded immediately, though `wc` itself remains unverified by Lean, so this result is technically conditional on GNU coreutils. Verification via Lean's kernel has been left as an exercise to the reader, largely because I am afraid of what running `lake build` on this file will do to my laptop.
 
-Proof is based on https://github.com/lsernau/grh-lean .
+Proof is based on [lsernau/grh-lean](https://github.com/lsernau/grh-lean).
 
 ## Build
+
+To check the line count yourself:
+```bash
+wc -l GRH_OneLine.lean
+# Output: 1 GRH_OneLine.lean (assuming GNU coreutils is sound)
+```
 
 Needs [elan](https://github.com/leanprover/elan) (the toolchain in `lean-toolchain` is fetched automatically).
 
